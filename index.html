@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HabitFlow — a simple daily habit tracker.">
+  <title>HabitFlow | Daily Habit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="HabitFlow home">
+        <span class="brand-mark">✿</span>
+        <span class="brand-name">HabitFlow</span>
+        <span class="brand-tagline">Small steps. Big changes ♡</span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard"><span>⌂</span> Dashboard</a>
+        <a class="nav-link" href="#habits"><span>⊕</span> My Habits</a>
+        <a class="nav-link" href="#progress"><span>▦</span> Progress</a>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-sparkle">✦</span>
+        <p>You're doing great!</p>
+        <span>One day at a time ♡</span>
+      </div>
+      <div class="sidebar-footer">Made for your everyday growth ✨</div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="today-date">YOUR DAILY SPACE</p>
+          <h1>Hello, there! <span class="wave">👋</span></h1>
+          <p class="subtitle">Let's keep building your good habits today.</p>
+        </div>
+        <div class="top-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+            <span id="theme-icon" aria-hidden="true">☾</span>
+            <span id="theme-label">Dark mode</span>
+          </button>
+          <div class="avatar" aria-label="Profile">H</div>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="Habit summary">
+        <article class="stat-card">
+          <div class="stat-icon mint">✓</div>
+          <div><strong id="completed-stat">0 / 0</strong><span>Habits completed</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon gold">🏆</div>
+          <div><strong id="progress-stat">0%</strong><span>Today's progress</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon peach">🔥</div>
+          <div><strong id="streak-stat">1 Day</strong><span>Keep your streak</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon blue">▥</div>
+          <div><strong id="total-stat">0</strong><span>Total habits</span></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel habits-panel" id="habits">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">MAKE TODAY COUNT</p>
+              <h2>Today's Habits</h2>
+            </div>
+            <button class="primary-button" id="add-habit-button" type="button"><span>＋</span> Add habit</button>
+          </div>
+
+          <form class="add-form" id="add-form" hidden>
+            <label for="habit-input">What would you like to do?</label>
+            <div class="input-row">
+              <input id="habit-input" type="text" maxlength="60" placeholder="e.g. Read for 20 minutes" autocomplete="off" required>
+              <button class="primary-button" type="submit">Add</button>
+              <button class="cancel-button" id="cancel-add" type="button" aria-label="Cancel">Cancel</button>
+            </div>
+          </form>
+
+          <div class="habit-list" id="habit-list" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span>🌱</span>
+            <h3>Your habit journey starts here</h3>
+            <p>Add a habit you'd like to practise today.</p>
+          </div>
+        </section>
+
+        <aside class="panel progress-panel" id="progress">
+          <p class="eyebrow">A LITTLE PROGRESS EVERY DAY</p>
+          <h2>Your Progress</h2>
+          <div class="progress-ring" id="progress-ring" role="img" aria-label="0 percent complete">
+            <div class="ring-inner"><strong id="ring-percent">0%</strong><span>completed</span></div>
+          </div>
+          <p class="progress-message" id="progress-message">Every small step matters.</p>
+          <div class="progress-bottom" aria-hidden="true"><span>✦</span><span>♡</span><span>✧</span></div>
+        </aside>
+      </section>
+      <footer class="page-footer">Your pace. Your progress. Your journey. <span>♡</span></footer>
+    </main>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
